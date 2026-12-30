@@ -2,6 +2,12 @@
 
 Full ERP application shell built on [mercantis.core.flutter](https://github.com/kevinbusuttil/mercantis.core.flutter).
 
+## Atlas architecture evolution
+
+The [evolution guide](docs/evolution/README.md) contains the canonical [architecture revision 0.2](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [P0–P7 implementation plan](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
+
+For architecture-evolution work, start with **P0: preserve and establish the working baseline**. Preserve existing functionality, keep Flutter, and keep Solo simple, standalone and fully usable offline. Phase 0 does not implement the Rust migration. The commercial release gates below remain in force; evolution phases do not mark a release ready.
+
 ## Commercialisation roadmap
 
 The canonical implementation sequence for taking Atlas to commercial readiness is:
@@ -9,7 +15,7 @@ The canonical implementation sequence for taking Atlas to commercial readiness i
 - [`docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md`](docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md) — current four-milestone execution plan: Atlas Solo RC → Atlas Solo 1.0 → Atlas Team RC → Atlas Team 1.0.
 - [`docs/ROADMAP_V2_SOLO_TEAM.md`](docs/ROADMAP_V2_SOLO_TEAM.md) — strategic Solo/Team architecture and edition boundaries. Its older implementation-phase ordering is superseded by the commercialisation plan above.
 
-Implementation agents (Claude Code, ChatGPT/Codex, or maintainers) should read the commercialisation plan first, re-verify the stated gap against current `main`, and implement the earliest incomplete work package whose prerequisites are satisfied.
+For commercial-release work, implementation agents (Claude Code, ChatGPT/Codex, or maintainers) should read the commercialisation plan first, re-verify the stated gap against current `main`, and implement the earliest incomplete work package whose prerequisites are satisfied. For an explicitly requested architecture-evolution phase, follow the evolution plan and its phase boundary while retaining the applicable release gates.
 
 ## Platforms
 
