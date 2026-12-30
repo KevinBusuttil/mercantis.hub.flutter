@@ -4,11 +4,11 @@ This directory is the canonical home of the Atlas architecture evolution documen
 
 | Document | Purpose |
 | --- | --- |
-| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Internal revision 0.2: product guarantees, shared Rust target, storage, authority and migration rules. Original filename retained for continuity. |
-| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | P0–P7 work packages, dependencies, preservation requirements and acceptance evidence. |
+| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Internal revision 0.3: product guarantees, shared Rust target, storage, authority and migration rules. Original filename retained for continuity. |
+| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.1: P0–P7 work packages, accounting cases, preservation requirements and acceptance evidence. |
 | [Claude Code Phase 0 prompt](CLAUDE_CODE_PHASE_0.md) | Execute P0 only: inventory, reference books and compatibility/evidence baseline. |
 
-The architecture and plan were imported unchanged from the documents agreed in the 30 December 2026 planning conversation. They describe proposed work, not completed implementation. Read the current code and tests before carrying forward a status claim.
+The architecture and plan were initially imported from the 30 December 2026 planning conversation. Architecture revision 0.3 and plan revision 1.1 add the agreed accounting lifecycle, separate stock reconciliation operations, CFO reporting and historical-import requirements. The Phase 0 prompt captures baseline evidence and target gaps for these decisions. These documents describe proposed work, not completed implementation. Read the current code and tests before carrying forward a status claim.
 
 ## Repository responsibilities
 
