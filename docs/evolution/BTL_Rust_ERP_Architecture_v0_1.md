@@ -1,16 +1,20 @@
 # Neuradix Atlas — architecture and product boundaries
 
-Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.6
+Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.8
 
 Status: target architecture and implementation requirements. This document replaces the initial independent-platform brief with an evolution of existing Atlas. No application changes or new acceptance results are claimed. The original filename is retained; the revision in this header identifies the design version.
 
-Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`, plan revision 1.4. The earlier architecture review remains a dated assessment of the inspected code.
+Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`, plan revision 1.6. The earlier architecture review remains a dated assessment of the inspected code. The canonical product documents are maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`; Team carries an identical versioned copy.
 
 Revision 0.4 defines the commercial product boundary: a shared Atlas core, configurable capabilities, reusable migration adapters and customer deployment profiles. Customer migration dates, mappings, pilots and handover plans are maintained in separate customer documents. This architecture retains the reusable import and continuity requirements. All new capabilities remain proposed until implemented and verified.
 
 Revision 0.5 retains the internal stock transaction model and specifies familiar accounting language, simple business actions and explicit sales/purchase return rules. It also preserves mixed sales orders containing positive sale lines and negative return lines. Sections 2.1–2.2, 6.2–6.3 and 7.1 define the presentation, posting and reconciliation requirements; this revision makes no claim that those changes are implemented.
 
 Revision 0.6 makes stock closing adjustments visible in the ordinary stock ledger, with before-and-after values and traceable links to original transactions, cost sources and GL entries. Section 7.2 defines the posting, comparison and historical-reporting contract. These remain implementation requirements; no application change or completed closing test is claimed.
+
+Revision 0.7 makes independent use by a business owner without finance knowledge a mandatory Solo product requirement. Section 2.3 defines owner-facing journeys, accountant handover and the usability acceptance boundary. This specifies intended behaviour; it does not claim an implemented UI change, repository consolidation or completed user testing.
+
+Revision 0.8 adopts the owner's two edition repositories, each containing one complete Flutter app with Core and Hub integrated as internal source. Section 2.4 defines the distinct interfaces and shared maintenance contract. `CONSOLIDATION_STATUS.md` records actual implementation and validation. The wider Rust, accounting and owner-usability targets retain their own acceptance gates.
 
 ## 1. Product commitments
 
@@ -19,6 +23,8 @@ Revision 0.6 makes stock closing adjustments visible in the ordinary stock ledge
 Evolve the existing Atlas product into an independent Rust-based ERP foundation with Frappe-style metadata and robust transaction relationships informed by established ERP designs. Preserve existing functionality and the current Flutter investment. Neither an AX installation nor a relationship with a particular customer is required to adopt Atlas.
 
 **Atlas Solo remains a simple, standalone application for a small business whose books are managed by one operator. It remains fully usable offline for its core business operations. Atlas Team adds shared working and central authority; advanced operational processes are optional.**
+
+**Solo's primary user is a business-minded person with no assumed finance or bookkeeping knowledge who leaves accounting work to an accountant. That person must understand and operate Solo independently. Requiring a finance person to explain, configure or perform ordinary supported work is a product usability failure.**
 
 These are requirements for every phase:
 
@@ -30,6 +36,7 @@ These are requirements for every phase:
 6. Existing documents, balances, numbering, links and historical reports survive migration. Never silently rerun new accounting logic over previously posted history.
 7. Solo retains local data ownership and a usable local recovery path. Team retains central posting authority and its separately defined offline POS confirmation behaviour.
 8. Users work with goods receipts, deliveries, invoices, credit notes, cost adjustments and payments. Internal stock stages must not require them to learn “physical versus financial posting”. Simple and advanced workflows enforce the same return, costing and accounting guarantees, including mixed sale/return orders.
+9. Solo's standard setup, daily work, corrections and accountant-report preparation require no finance training. Its screens ask for understandable business facts; the system derives the accounting effects. Section 2.3 governs this requirement across every implementation phase.
 
 “Preserve functionality” requires a baseline inventory. A feature name or UI button alone does not establish that a workflow is currently complete. Record each existing capability as working, limited, unfinished or not applicable; preserve working behaviour and track existing gaps explicitly.
 
@@ -56,7 +63,8 @@ Commercial delivery requires repeatable installation/onboarding, supported confi
 | Concern | Solo | Team |
 | --- | --- | --- |
 | Operating model | One operator maintains a local book | Multiple authorised users share authoritative books |
-| User interface | Existing Flutter interface and simple workspaces | Existing Flutter interface with shared working |
+| User interface, target | Dedicated owner-facing journeys in Flutter, with plain language and guided actions | Role-specific Flutter workspaces, including detailed accountant/CFO views |
+| Primary audience | Business owner without assumed finance knowledge; accountant receives reports | Business operators, managers, accountants and CFOs, with detail appropriate to each role |
 | Authoritative storage | Local SQLite | PostgreSQL on the Team server |
 | Business rules, target | Embedded Rust library, adopted incrementally | Shared Rust library hosted by the server |
 | Offline operation | Full supported local workflows | Local drafts/cache; official financial posting follows the Team authority contract |
@@ -101,6 +109,43 @@ The guided action makes only the relevant business choices visible: which goods,
 An existing return movement is selected as “Goods already returned”; a later credit must reuse it. A price-only credit explicitly says “No goods returned”. Do not expose a loosely coupled “Update Stock” switch whose accidental combination with another return can duplicate movement. Show the planned quantity, credit and cash effects before posting. Additional authorisations apply only where the configured business policy requires them; a formal return authorisation document is not mandatory for simple flows.
 
 A combined goods-return and credit operation commits its local documents, stock/value effects, party/tax entries and allocations together. Separate-day actions commit independently and display pending work. A bank/payment-provider refund is a separately tracked external operation with durable retry and confirmation; failure must not undo goods already received or pretend the refund succeeded. Team returns retain the existing posting authority and offline POS boundaries; this document does not introduce new offline refund authority.
+
+### 2.3 Solo: independent use without finance knowledge
+
+Design Solo around the owner's business tasks: create an invoice, record money received, enter a bill or expense, record a payment, check stock where relevant, correct a mistake and prepare information for the accountant. Use separate Solo navigation and guided journeys wherever sharing a Team screen would burden the owner. Shared calculation rules and data contracts do not require identical screens.
+
+The following are release requirements:
+
+- **Understandable setup and defaults.** Standard setup asks about the business, its products/services and applicable factual details in everyday language. Supply supported accounting defaults internally. Creating a chart of accounts, selecting debit/credit accounts, configuring posting profiles or understanding a costing method cannot be prerequisites for ordinary supported use.
+- **Business actions and explanations.** Labels, required fields, status messages, previews, help and errors must be understandable without finance training. Prefer actions such as “Create invoice”, “Record payment”, “Add expense”, “Who owes me?” and “Bills to pay”. Explain any necessary financial term at the point of use. Renaming a complex accounting form alone does not satisfy this requirement.
+- **Automatic accounting with guided corrections.** Derive ledger entries, tax and stock effects from business actions under the supported configuration. Guide the owner through correcting an invoice, recording a return or refund and resolving a missing detail. Ordinary corrections must not require manual journals or interpreting account codes. Preserve posted history and the existing reversal, credit and payment controls.
+- **Accurate, understandable summaries.** Distinguish sales from money received, bills from payments, and profit from available cash. State report periods and relevant tax inclusion clearly. Simplicity does not permit misleading totals or weakened accounting guarantees. Keep advanced tools and existing capabilities accessible through optional detail or accountant workspaces without making them required owner steps.
+- **Straightforward accountant handover.** Provide a clear “Prepare reports for my accountant” action with a date range and a locally generated package. Include sales/invoice detail, credits, purchases/expenses, receipts/payments, outstanding customer and supplier balances, and relevant tax summaries and supporting-document references for the supported scope. Provide human-readable reports and structured exports with enough identity and totals for reconciliation. The owner need not understand journals, trial balances or export account mappings to prepare it. Creating the package works offline; sending it electronically is a separate optional delivery action.
+
+An accountant may review reports, perform specialist accounting work or advise the business; their participation is not a dependency for operating Solo. Validate the owner experience with representative people without finance training completing the supported setup, daily-work, correction and handover tasks unaided, using only in-app guidance. Record confusion and assistance requests. Independently validate the resulting records and exports with an accountant. Both usability and accounting correctness must pass; a developer or accountant demonstrating the app does not establish owner usability.
+
+Team retains accessible language alongside proper financial terminology and detailed accountant/CFO tools. Its operational users receive role-appropriate workspaces. Solo's usability requirements do not remove existing capabilities or change posting authority, offline guarantees or the economic meaning of transactions.
+
+### 2.4 Integrated applications and separate edition repositories
+
+| Repository | Responsibility |
+| --- | --- |
+| `KevinBusuttil/neuradix.atlas.solo.flutter` | Complete Solo app, local operation, plain-language owner journeys and accountant handover; canonical shared architecture and plan |
+| `KevinBusuttil/neuradix.atlas.team.flutter` | Complete Team app, operational workspaces and accountant/CFO interfaces; server-confirmed shared transactions |
+| `KevinBusuttil/neuradix-atlas-team-backend` | Existing Rust Team service, PostgreSQL and posting authority; later reusable Rust domain components |
+| `mercantis.core.flutter` / `mercantis.hub.flutter` | Retained source history and migration references; the new apps have no runtime package dependency on these repositories |
+
+Each edition has one root `pubspec.yaml` and the Dart package name `neuradix_atlas_app`. Former Core source lives at `lib/platform/core`, former Core UI at `lib/platform/core_ui`, with existing ERP modules inside the same application. Pure domain code continues to avoid Flutter widgets. The former Core development shell and package workspace are not additional app products.
+
+Distinct interfaces live under `lib/experience/solo` and `lib/experience/team`. Repository defaults select the edition; the Owner/Accountant view preference and optional business capabilities remain separate. Solo uses business tasks and understandable language. Team provides operational and accountant/CFO workspaces, with simpler views still available. Shared rules and controls do not require identical screens. Existing features and history remain accessible.
+
+Both repositories share their consolidation commit and original source histories, so common fixes can be ported with Git. Maintain matching internal engine, accounting, schema and protocol contracts through paired changes and `tool/check_shared_sources.py`. Record exceptions explicitly and track every affected edition when correcting financial behaviour. Architecture and plan copies stay identical. Independent UI work and releases are permitted with tested schema/API compatibility; do not reintroduce a mandatory separate Dart framework package solely to synchronise the repositories.
+
+Executable identities are `com.neuradix.atlas.solo` and `com.neuradix.atlas.team`, allowing separate installations and storage. Preserve persisted DocType names, manifest identities, database schema, document numbers and backup semantics. Existing `com.neuradix.atlas` installations remain intact. Transfer supported books through explicit backup/restore or edition conversion; never silently move a live database or allow two apps to write the same book. Signing, native builds and device checks remain release requirements.
+
+The Team executable cannot fall back to local official accounting when its Team session is absent or removed. Preserve the existing defined offline POS behaviour for a configured Team connection. Solo starts, works and recovers locally without this service. Existing optional Solo-to-Team tooling remains available while cross-application handover is qualified.
+
+The shared embedded Rust engine remains a later staged change, reusable between local Solo and the server. Source consolidation does not establish completion of that migration, all plain-language owner journeys, accountant-report period coverage or commercial acceptance. Those limitations remain explicit in the implementation plan and consolidation status.
 
 ## 3. Verified starting point
 

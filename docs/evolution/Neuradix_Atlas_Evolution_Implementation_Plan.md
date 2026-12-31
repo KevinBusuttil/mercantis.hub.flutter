@@ -1,8 +1,8 @@
 # Neuradix Atlas — phased evolution plan
 
-31 December 2026 · Plan revision 1.4 · Status: planned, not implemented
+31 December 2026 · Plan revision 1.6 · Status: phased programme; consolidation evidence tracked separately
 
-Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.6. The filename of the architecture is retained for continuity. This plan evolves the existing Core, Hub and Team backend; it does not start a separate ERP or replace Flutter.
+Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.8. The filename is retained for continuity. Core/Hub source is consolidated into the Solo and Team Flutter applications while the existing Team backend continues. The canonical plan is maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`, with an identical versioned Team copy.
 
 Revision 1.2 positions this as the commercial product roadmap for multiple independent customers. It keeps reusable historical-import and adapter capabilities in the product, while customer dates, mappings, pilots and cutover workstreams move to separate deployment plans. Existing Solo/Team, offline, preservation and CI requirements remain applicable. No implementation or migration acceptance is claimed by this document update.
 
@@ -10,12 +10,17 @@ Revision 1.3 turns familiar accounting terminology, simple workflows, sales/purc
 
 Revision 1.4 adds explicit stock-ledger closing adjustments, before-and-after comparisons, original-transaction/GL traceability and historical-report/recovery checks. Architecture section 7.2 governs this requirement. New work packages P2.6, P3.7, P4.8 and P6.6 deliver it, with fixture N5 and cases C01–C10 below. This update changes the specification, not application code or implementation status.
 
+Revision 1.5 makes Solo's independent use by an owner without finance knowledge an explicit acceptance requirement. Architecture section 2.3 governs P0.7, P4.9, P4.10 and P7.5 below. It adds owner usability and accountant-handover evidence without claiming implementation, repository consolidation or completed user tests.
+
+Revision 1.6 adds M0: source consolidation into `neuradix.atlas.solo.flutter` and `neuradix.atlas.team.flutter`, each a complete single-package Flutter application with a distinct interface. `CONSOLIDATION_STATUS.md` records implementation and test evidence. M0 does not imply completion of P0's full preservation baseline, the Rust migration, financial enhancements or layperson usability acceptance.
+
 ## 1. Outcome and product guarantees
 
 Deliver **Neuradix Atlas as a commercial ERP product for multiple independent customer organisations**, with a stronger Rust business core and durable transaction relationships while preserving existing functionality and data. Solo remains a simple, standalone application for a person managing a small business. Team adds shared working and central posting authority; it can retain the same simple workflow. Customers can adopt a fresh Atlas book or use a qualified migration adapter.
 
 These requirements apply to every phase:
 
+- **Solo's primary user has no assumed finance or bookkeeping knowledge.** They understand their business and leave accounting work to their accountant. Standard setup, ordinary supported tasks, corrections and report preparation must be understandable and executable without finance training or a finance person's intervention. The system derives accounting entries from business actions. Accountant review is a separate activity, not a condition for operating Solo.
 - **Solo works without a backend, container, cloud account, online subscription check, online licence validation or recurring connection.** After installing the application, users can create a book and perform supported local work while disconnected. Installed metadata, business rules and print assets are local.
 - **Offline work includes existing supported sales, purchases, payments, stock, accounting, reporting, printing through an available local/OS print route, file import/export and local backup/restore.** Online email delivery, payment providers, commerce feeds or remote AI may require a connection, but their unavailability cannot block local bookkeeping. Preserve existing local processing alternatives.
 - **Keep existing Solo capabilities in Solo.** Simpler defaults may hide optional tools from everyday navigation, but users retain access to their installed features and customisations. Joining Team does not require adopting advanced ERP processes.
@@ -51,6 +56,7 @@ The source review used Core `2ab94ef`, Hub `08a7b91` and Team backend `9778d33`,
 
 | Phase | Main outcome | Prerequisite | Likely implementation location |
 | --- | --- | --- | --- |
+| M0 | Integrate Core/Hub source, separate edition interfaces and preserve common lineage | Source/pin inventory and scoped regression checks | Both new Flutter repositories; legacy repositories retained |
 | P0 | Preservation baseline, compatibility and product/adoption boundaries | None | All three repositories, release evidence and capability/adapter contracts |
 | P1 | Typed decimal domain boundary and embedded Rust feasibility | P0 | Backend Rust library, Core bridge spike, shared fixtures |
 | P2 | Stable identities, storage migration and historical-import contracts | P1 contracts | Core SQLite, backend PostgreSQL, Hub conversions/import adapters |
@@ -66,6 +72,19 @@ P0–P7 is the commercial product roadmap. Section 11 defines reusable migration
 
 Kevin owns product boundaries, reusable capability priorities, costing-policy decisions and product release acceptance. Engineering owns implementation evidence. An independent reviewer checks financial invariants and recovery; operators/accountants validate declared business scenarios. Each customer's business/accounting owner separately accepts its migration data and operational handover. Where one person performs several roles, record that fact and obtain a second review for financial cutovers.
 
+### 2.1 M0 — Core/Hub consolidation and edition interfaces
+
+1. Record Core/Hub revisions, actual dependency pins, licenses, data identities and tests. Preserve both Git histories and existing fixtures. Compare the selected Core package source with Hub's pinned revision before importing it.
+2. Produce one app package per new repository: move engine/UI source inside `lib/platform`, rewrite imports, merge dependencies and regenerate the lockfile. Carry Core tests into the app suite. Remove runtime Core Git dependencies and the redundant development shell.
+3. Implement distinct edition startup, home/navigation and language. Solo defaults to owner tasks and understandable setup. Team exposes business/finance workspaces with its existing server authority; a missing Team session cannot enable local official posting. Preserve supported features and Owner/Accountant choices.
+4. Assign separate platform identifiers and display names. Preserve document, manifest and schema identities and backup formats. Document transfer from the original app, separate storage and the native/signing/device checks still required. Consolidation does not modify live books or publish store releases.
+5. Keep shared engine, financial, schema and contract code aligned through paired changes, common tests and `tool/check_shared_sources.py`. Edition UI differences are deliberate. Keep shared plan copies identical.
+6. Run analysis, existing Core/Hub regression tests, edition UI tests and offline/authority checks. Run affected platform and Team integration checks where supported, recording unavailable checks. Normal CI uses one Linux validation path; native/release and full backend suites run when their changes require them.
+
+**M0 evidence:** `tool/source_baseline.json`, common merge history, `CONSOLIDATION_STATUS.md`, current test results and declared gaps. This is a structural and initial-interface checkpoint. Full owner usability with non-finance users, complete accountant-handover period coverage, platform distribution and P1–P7 remain separately tracked.
+
+After M0, references below to Core mean the integrated `lib/platform/core` / `lib/platform/core_ui` source in both apps. Hub means their preserved ERP modules, workflows and reports. The Team backend remains the existing Rust service. Historical review hashes are source evidence, not current release pins. Apply later work packages to both affected editions rather than maintaining new functionality exclusively in a legacy repository.
+
 ## 3. P0 — preserve the working product
 
 **Work packages**
@@ -77,9 +96,11 @@ Kevin owns product boundaries, reusable capability priorities, costing-policy de
 - **P0.5 Product boundary map:** classify requirements as shared core, configurable capability, source adapter or customer extension. Define independent book/profile fixtures and confirm that no customer identity, account mapping or opening date is embedded in core behaviour.
 - **P0.6 Language and return baseline:** inventory the current labels, receipt/invoice/payment journeys, sales/purchase returns, price credits, refunds and mixed-sign sales orders. Capture original-source selection, positive/negative line handling, partial progress, cost/credit behaviour, legal/fiscal document representation and known limitations by edition/channel. Prepare a business vocabulary from architecture section 2.1 and identify which existing paths must be preserved while new ones are qualified.
 
+- **P0.7 Owner usability baseline:** observe representative users without finance training attempting standard setup, invoicing, receipts, bills/expenses, payments, corrections and accountant-report preparation using only the app's guidance. Record required accounting knowledge, assistance requests, confusing labels and unnecessary choices. Inventory the reports and supporting records needed by the accountant separately. Preserve working features while explicitly tracking existing usability gaps.
+
 P0.2 also retains [ACC-01–ACC-09 and their accounting controls](ACCOUNTING_BASELINE_CASES.md). Classify R01–R15, M01–M06 and C01–C10 with numeric fixtures N1–N5 as observed baseline, independently calculated expectation and future gap. P0.6 captures the labels and workflows; unsupported closing/return targets remain unimplemented. Record the accounting, return and closing findings in `ACCOUNTING_AND_STOCK_BASELINE.md`; record measured existing-path performance or explicit unavailability in `PERFORMANCE_BASELINE.md`.
 
-**Outputs:** a feature-preservation matrix, reference datasets, expected reports, current-version manifest, capability/extension map and a short decision log. Each feature row has edition, entry point, current evidence, known limitation, owning component, replacement work package and acceptance case.
+**Outputs:** a feature-preservation matrix, reference datasets, expected reports, current-version manifest, capability/extension map, owner-usability findings and a short decision log. Each feature row has edition, entry point, current evidence, known limitation, owning component, replacement work package and acceptance case.
 
 **Exit:** every discovered current feature is classified; representative supported flows run on the baseline; existing failures are distinguished from regressions. Record a Solo walkthrough's required setup, fields and actions so later work can demonstrate that normal operation has not become more complicated. No migration starts with unidentified posted-data formats.
 
@@ -231,13 +252,18 @@ P2.6 owns the lineage/storage contract, P3.7 owns posting and costing, P4.8 owns
 - **P4.7 Finance inquiries:** implement architecture section 7.1 with date/basis selection, stock-to-ledger reconciliation, receipt/invoice mismatches, returns awaiting credit, credits awaiting goods and cost adjustment explanations. Preserve gross sales/returns and purchases/returns alongside net totals, including zero-net mixed orders. Drill from the original line through stock/value, credit, tax and refund/allocation. Separate as-of posted results from latest-attributed contribution values.
 - **P4.8 Stock ledger and closing comparison:** implement architecture section 7.2. Include posted movements and zero-quantity value adjustments by default, with posting/recorded dates, original movement/document line, closing run/batch, cost source and GL-entry links. Add a consistent run-scoped Original / Previous adjustments / Before / This closing / After view, with quantity, stock value and applicable COGS/margin scope. Preserve the original unit cost and label adjusted-cost projections separately. Support historical effective-date and recorded/report-version bases, clear filter labels and equivalent export detail. Keep previews distinct from posted rows and arithmetic within-batch subtotals distinct from committed balances.
 
-**Outputs:** metadata migration, server validation, local metadata bundle, capability/profile definitions and a complete command-routing matrix.
+- **P4.9 Solo owner experience:** implement architecture section 2.3 with dedicated simple navigation and guided setup, daily work and correction flows. Ask for business facts and derive accounting effects internally. No chart-of-accounts creation, debit/credit selection, posting-profile setup or finance training may be prerequisites for ordinary supported work. Keep advanced tools available outside mandatory owner journeys. Distinguish sales, receipts, profit and cash correctly; explain necessary terms and errors in context. Team's accountant/CFO workspaces retain appropriate financial detail and terminology.
+- **P4.10 Accountant handover:** implement “Prepare reports for my accountant” with a date range, understandable completeness/status information, human-readable reports and structured exports. Include the relevant sales, credits, purchases/expenses, receipts/payments, outstanding balances, tax summaries and supporting-document references. Reconcile package totals and document identities against the selected book and period. Generate and save the package offline; track optional electronic delivery separately. No account-mapping or journal knowledge is required of the owner to prepare it.
+
+**Outputs:** metadata migration, server validation, local metadata bundle, capability/profile definitions, a complete command-routing matrix, Solo owner journeys and accountant-report packages.
 
 **Exit:** a custom field survives installation, upgrade and export; UI and API agree on permissions and required data; a workflow cannot mark a document posted without invoking its posting command. Profiles do not disable existing data or silently move Solo features into Team. Compare ordinary journeys against P0: no additional mandatory fields, ERP configuration or steps without a documented business need. A small multi-user Team company can select the same simple workflow as Solo.
 
 Observe an operator and an accountant completing direct receipt/invoice, separate receipt/bill, partial customer/supplier return, price-only credit, paid-invoice credit/refund and mixed sale/return journeys for the declared scope. They must be able to identify what moved, what was credited, what remains payable/refundable and why cost changed using the displayed business terms, without choosing “physical” or “financial” flags. Check that entering a negative sales-order quantity preserves the user's intended return and does not immediately increase stock. Record confusing labels, unnecessary steps and unresolved reconciliation as acceptance findings; mockups alone do not satisfy posting correctness.
 
 The accountant must also reproduce N5 before and after closing in the stock ledger, identify both adjustment rows, trace them to their original movements and GL entries, and explain €116 → €136 without a quantity change. Verify the run comparison, historical basis and export rather than relying only on a final balance or screenshot.
+
+Evaluate Solo owner usability independently from these accountant checks. Observe non-finance users completing P4.9/P4.10 tasks with in-app guidance and no expert coaching; record completion, errors and assistance requests. Needing a finance person for a mandatory ordinary step fails this gate. The accountant then checks the resulting documents, balances and report package independently. A correct ledger does not by itself establish an understandable owner experience.
 
 ## 8. P5 — shared Rust adoption in Solo
 
@@ -284,6 +310,8 @@ Restore a pre-migration Solo backup after the book has moved to Team, create a l
 - **P7.2 Pilots:** observe an owner-managed Solo business completing its normal work offline and a Team business using concurrent shared posting. Include a simple Team profile. Run month-end/report reconciliation and the late-cost example where relevant to the pilot. Include accountant/operator understanding of receipt, invoice, credit and payment terms; exercise applicable sales/purchase returns and a mixed positive/negative sales order, including pending stages and gross-to-net report reconciliation.
 - **P7.3 Rollout:** release to a controlled cohort, monitor agreed operational measures, review evidence and expand. Keep package versions and recovery instructions attached to each release. Retire legacy code only after all mapped functionality and supported upgrade paths have a verified replacement.
 - **P7.4 Repeatable commercial delivery:** verify clean installation, guided setup, supported configuration/extensions, upgrades, backup/restore, documentation and support diagnostics across the P4.5 profiles. Publish the release's capability/edition/adapter support matrix and known limitations. Preserve Solo's offline guarantees in licensing/distribution choices; customer extensions must have version compatibility and upgrade evidence.
+
+- **P7.5 Unaided Solo acceptance:** on the release candidate, observe representative business-minded owners without finance training independently setting up a fresh book, creating an invoice, recording a receipt, entering/paying an expense or bill, checking outstanding amounts, correcting a mistake and preparing the accountant package for a chosen period. Include stock tasks only for the selected business profile. Use in-app guidance, without developer/accountant coaching, and exercise the offline contract. Record observations and unresolved comprehension failures. An accountant separately reconciles the exported records and summaries; professional review cannot substitute for owner usability. These are required release results, not claims that testing has already passed.
 
 A customer deployment that uses historical migration additionally needs its own accepted pilot, later-period reconciliations, required workflow checks and handover evidence. Those customer results do not replace product device, operational or release acceptance. A product release is assessed against its declared scope and is not automatically conditional on one customer's migration schedule.
 

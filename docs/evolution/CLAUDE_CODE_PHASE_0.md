@@ -1,8 +1,8 @@
 # Claude Code prompt — Atlas evolution Phase 0
 
-Updated 31 December 2026 for architecture revision 0.6 and plan revision 1.4.
+Updated 31 December 2026 for architecture revision 0.8 and plan revision 1.6.
 
-Use the following prompt in a Claude Code session with `mercantis.hub.flutter` as the coordinating repository and access to Core and the Team backend.
+Use the following prompt in a Claude Code session with `neuradix.atlas.solo.flutter` as the coordinating repository and access to the Team app and Team backend. Read the M0 consolidation evidence first; do not repeat the merge.
 
 ---
 
@@ -12,14 +12,15 @@ Execute **Phase 0 only: preserve and establish the working Atlas baseline**. Car
 
 Work across:
 
-- `KevinBusuttil/mercantis.hub.flutter` — coordinating application and canonical evolution documents.
-- `KevinBusuttil/mercantis.core.flutter` — metadata, local runtime, storage and Flutter framework.
+- `KevinBusuttil/neuradix.atlas.solo.flutter` — complete local/offline owner application and canonical evolution documents.
+- `KevinBusuttil/neuradix.atlas.team.flutter` — complete Team application, business/finance interfaces and an identical versioned shared plan.
+- Legacy `mercantis.core.flutter` / `mercantis.hub.flutter` — historical source references only; integrated runtime code is now inside each app.
 - `KevinBusuttil/neuradix-atlas-team-backend` — Rust Team authority, posting and PostgreSQL.
 
-Read applicable `AGENTS.md`/`CLAUDE.md` instructions, then the Hub's:
+Read applicable `AGENTS.md`/`CLAUDE.md` instructions, then Solo's:
 
-1. `docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md` — architecture revision 0.6, especially sections 1.1, 2.1–2.2, 6.1–6.3, 7.1–7.2 and 10.1–10.6.
-2. `docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md` — plan revision 1.4, P0.1–P0.6 requirements, R01–R15, M01–M06, N1–N5, C01–C10 and later-phase boundaries.
+1. `docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md` — architecture revision 0.8, especially sections 1.1, 2.1–2.4, 6.1–6.3, 7.1–7.2 and 10.1–10.6.
+2. `docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md` — plan revision 1.6, P0.1–P0.7 requirements, R01–R15, M01–M06, N1–N5, C01–C10 and later-phase boundaries.
 3. `docs/evolution/README.md` and the companion repository guides.
 4. `docs/evolution/ACCOUNTING_BASELINE_CASES.md` — retained ACC-01–ACC-09 requirements and current ownership.
 5. Existing commercialisation plan, Team posting-authority policy and release evidence relevant to the baseline.
@@ -40,7 +41,7 @@ The agreed target retains stock origins, quantity/stage events, value entries an
 
 ## P0.1 — feature and behaviour inventory
 
-Inspect registered modules/DocTypes, screens/routes, commands, services, tests and reports in all three repositories. Cover every discovered feature, including specialised workflows, imports/exports, templates, custom fields, automation, numbering, attachments, backup/restore, sync, permissions and edition transitions. Separate Solo and Team evidence.
+Inspect registered modules/DocTypes, screens/routes, commands, services, tests and reports in both integrated applications and the Team backend. Cover every discovered feature, including specialised workflows, imports/exports, templates, custom fields, automation, numbering, attachments, backup/restore, sync, permissions and edition transitions. Separate Solo and Team evidence.
 
 Create a preservation matrix with stable feature IDs and columns for edition, user entry point, owning repository/component, code references, execution/evidence IDs, status, known limitations, future replacement phase/work package and required preservation case. Use statuses such as verified working, implemented but unverified, limited, unfinished, blocked and not applicable. A button or declaration is insufficient evidence of an operational flow.
 
@@ -112,9 +113,25 @@ For N5, the three original rows are +20/+€200, -10/-€100 and +2/+€16. The 
 
 Classify C01–C10, including a no-adjustment rerun even under a new run ID, a second new €20 charge producing €146 stock/€114 COGS, historical and same-date report bases, consolidated GL allocations, partial run failures, reversals, zero-on-hand cases and offline/restore continuity. Test only existing supported behaviour. Preserve original, independent expectation and future gap as separate evidence fields. P2.6/P3.7/P4.8/P6.6 own later storage, posting, presentation and recovery. Stock closing is not made a mandatory monthly operator task.
 
+## P0.7 — owner usability and accountant handover
+
+Solo targets business-minded people with no finance training. Observe representative
+owners completing standard setup, an invoice, money received, a bill/expense,
+payment, a correction and accountant-report preparation. Use only the app's
+own guidance; a finance person must not be required. Record assistance, confusing
+terms, unnecessary choices and what an accountant receives. Distinguish this
+observed evidence from developer/widget tests and from future UI proposals.
+
+Inspect the current export's reporting basis: transaction dates do not currently
+make every summary a period report. Classify the missing period-qualified report,
+source-document, attachment and reconciliation requirements for P4.10. Preserve
+current working exports; do not claim a complete handover from a simple button.
+If representative users are not available, finish the independent baseline work
+and mark the user observation evidence pending.
+
 ## Deliverables and execution limits
 
-Keep canonical results under Hub `docs/evolution/phase-0/`:
+Keep canonical results under Solo `docs/evolution/phase-0/`:
 
 - `FEATURE_PRESERVATION_MATRIX.csv` with a readable summary.
 - `BASELINE_MANIFEST.json` with versions and compatibility findings.
@@ -124,14 +141,16 @@ Keep canonical results under Hub `docs/evolution/phase-0/`:
 - `ADOPTION_CONTRACT.md` with synthetic profiles, source/package dependencies, original posting ownership and adapter support boundaries.
 - `PRODUCT_BOUNDARY_MAP.md` with core/capability/adapter/extension ownership, independent profile cases and customer-specific findings kept separate.
 - `PERFORMANCE_BASELINE.md` with existing-path measurements or explicit unavailability and a reproducible future benchmark specification.
+- `OWNER_USABILITY_BASELINE.md` with participant profile, attempted tasks, help required, confusing terms and unverified cases.
+- `ACCOUNTANT_HANDOVER_BASELINE.md` with available reports, date/balance basis, source records and P4.10 gaps.
 - `P0_REPORT.md` with findings, checks executed, pre-existing failures, open evidence and next eligible work.
 
 Keep executable fixtures/utilities in the appropriate repository's established test/tool locations and link them from the index. Avoid large opaque generated databases or duplicate source copies. Every evidence record identifies its command, environment, revision, result and feature/case ID.
 
 Run relevant existing tests locally, in bounded groups, and verify any added capture utilities. Use available caches. Do not dispatch CI, run a full platform build matrix, change workflow configuration or upgrade dependencies merely to produce this baseline. Record failed pre-existing tests without fixing production code in this phase.
 
-P0 is complete only when discovered features are classified, representative supported flows have reproducible executed baselines, compatibility/persisted formats are identified, ACC-01–ACC-09, R01–R15, M01–M06 and C01–C10 each have an honest evidence/gap classification, N1–N5 have independent expected results, P0.4–P0.6 have their contract/boundary/vocabulary outputs, and findings/limitations are distinguished from regressions. A documented future feature gap does not require implementing that feature to finish P0; missing required execution evidence for existing representative flows remains open. Keep broader device/pilot acceptance separate. No live-data migration, new import engine, change to financial calculations, new schema, engine extraction, UI replacement, feature removal, production deployment or automatic progression to P1 is authorised by this prompt. An existing import exercised on disposable synthetic fixtures is baseline evidence only.
+P0 is complete only when discovered features are classified, representative supported flows have reproducible executed baselines, compatibility/persisted formats are identified, ACC-01–ACC-09, R01–R15, M01–M06 and C01–C10 each have an honest evidence/gap classification, N1–N5 have independent expected results, P0.4–P0.7 have their contract/boundary/vocabulary and owner-usability outputs, and findings/limitations are distinguished from regressions. A documented future feature gap does not require implementing that feature to finish P0; missing required execution evidence for existing representative flows remains open. Keep broader device/pilot acceptance separate. No live-data migration, new import engine, change to financial calculations, new schema, engine extraction, UI replacement, feature removal, production deployment or automatic progression to P1 is authorised by this prompt. An existing import exercised on disposable synthetic fixtures is baseline evidence only.
 
-Commit meaningful task changes and open draft PRs in repositories that changed, with a coordinating Hub report linking them. Do not merge or push directly to main. Continue routine work without asking for repeated confirmation; stop dependent work only for a material unresolved requirement or unavailable necessary access, and record the precise constraint.
+Commit meaningful task changes and open draft PRs in repositories that changed, with a coordinating Solo report linking them. Do not merge or push directly to main. Continue routine work without asking for repeated confirmation; stop dependent work only for a material unresolved requirement or unavailable necessary access, and record the precise constraint.
 
 Finish with changed files/PRs, evidence actually obtained, remaining gaps, P0 complete/incomplete with reasons, and the next bounded work package. Do not give unsupported completion percentages or claim release readiness.

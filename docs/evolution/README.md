@@ -1,38 +1,63 @@
-# Atlas architecture evolution
+# Atlas evolution — legacy Hub reference
 
-This directory is the canonical home of the Atlas architecture evolution documents. The programme evolves the existing Core, Hub and Rust backend while preserving functionality and keeping Solo simple, standalone and fully usable offline.
+This repository retains a snapshot of the revised architecture and plan for
+continuity. Maintain the canonical documents in the new Solo repository and
+port them to Team. The application code here remains the historical Hub source.
+
+Atlas now has two complete Flutter applications. Each integrates the former
+Core runtime/UI and Hub ERP source inside one application package. Solo and
+Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Internal revision 0.6: product guarantees, shared Rust target, storage, authority and migration rules. Original filename retained for continuity. |
-| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.4: P0–P7 work packages, returns/mixed orders, visible closing adjustments and acceptance evidence. |
-| [Accounting baseline](ACCOUNTING_BASELINE_CASES.md) | Retained ACC-01–ACC-09 controls, original cost history, stock counts, write-downs and reconciliation. |
-| [Claude Code Phase 0 prompt](CLAUDE_CODE_PHASE_0.md) | Execute P0 only: inventory, reference books and compatibility/evidence baseline. |
-
-The architecture and plan were initially imported from the 30 December 2026 planning conversation and updated on 31 December 2026. Architecture revision 0.6 and plan revision 1.4 retain the internal stock transaction model while specifying familiar accounting language, independent goods/credit/payment progress, sales and purchase returns, and mixed positive/negative lines on a normal sales order. Stock closing adds dated zero-quantity value entries to the ordinary stock ledger, with original/before/adjustment/after values and exact original-transaction, cost-source and GL links. The worked N5 example keeps 12 units while stock value changes from €116 to €136.
-
-The earlier accounting and cost-history controls remain in the linked baseline catalogue. The Phase 0 prompt captures current evidence and target gaps for ACC-01–ACC-09, R01–R15, M01–M06 and C01–C10; N1–N5 are independent design fixtures, not completed tests. These documents describe proposed work. Read current code and tests before carrying forward a status claim.
-
-Customer deployment dates, real datasets, mappings and handover plans remain separately controlled. Shared product documents use neutral requirements and synthetic fixtures.
+| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.8: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
+| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.6: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
+| [Consolidation status](CONSOLIDATION_STATUS.md) | Imported revisions, implemented code, executed checks and remaining work |
+| [Accounting baseline](ACCOUNTING_BASELINE_CASES.md) | Preserved ACC-01–ACC-09, original costs, counts, write-downs and reconciliation |
+| [Phase 0 execution prompt](CLAUDE_CODE_PHASE_0.md) | Next bounded baseline task; includes owner usability and accountant handover |
 
 ## Repository responsibilities
 
-| Repository | Main responsibility | Local entry point |
-| --- | --- | --- |
-| [Core](https://github.com/KevinBusuttil/mercantis.core.flutter) | Metadata, local document/storage runtime, Flutter framework and eventual embedded Rust bridge | [Core guide](https://github.com/KevinBusuttil/mercantis.core.flutter/blob/main/docs/evolution/README.md) |
-| Hub (this repository) | Application workflows, Solo/Team journeys, reporting, canonical plan and cross-repository acceptance evidence | This guide |
-| [Team backend](https://github.com/KevinBusuttil/neuradix-atlas-team-backend) | Official Team commands, PostgreSQL, sync and reusable domain logic | [Backend guide](https://github.com/KevinBusuttil/neuradix-atlas-team-backend/blob/main/docs/evolution/README.md) |
+| Repository | Responsibility |
+| --- | --- |
+| [Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter) | Complete local/offline owner app; canonical shared architecture and plan |
+| [Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter) | Complete collaborative app with business/finance interfaces; identical versioned shared plan |
+| [Team backend](https://github.com/KevinBusuttil/neuradix-atlas-team-backend) | Existing Rust/PostgreSQL Team authority and sync service; future shared Rust work |
+| Legacy [Core](https://github.com/KevinBusuttil/mercantis.core.flutter) / [Hub](https://github.com/KevinBusuttil/mercantis.hub.flutter) | Historical sources and compatibility reference; new product work belongs in the edition repositories |
 
-Maintain the full architecture and plan here. Other repositories link to these canonical versions instead of maintaining independently edited copies. Their guides describe local responsibilities. Versioned implementation evidence must also record exact repository and dependency revisions.
+Core means `lib/platform/core` and `lib/platform/core_ui` in the integrated apps.
+Hub means their ERP modules, workflows and reports. Those internal names and
+persisted identifiers remain stable. There is no separately released Dart Core
+framework and no additional shared Flutter repository to maintain.
 
-## Start with P0
+Shared logic is intentionally duplicated in the two edition repositories. Make
+paired changes, link companion commits and compare the shared-source allowlist
+with `python3 tool/check_shared_sources.py /path/to/companion`. Keep this plan
+and architecture identical in both; do not silently fork accounting rules.
 
-Use the Phase 0 prompt from this repository and inspect all three current repositories. Capture existing working features, known limitations, data/report invariants, configuration, customisations and offline behaviour. P0 may add baseline fixtures and small test utilities where necessary; it does not change application behaviour, run production migrations or start P1.
+## Product acceptance
 
-Track P0 outputs under `docs/evolution/phase-0/`. Do not mark the baseline complete merely because files exist: executed results, independent expectations and explicit unverified/device-required cases are needed.
+Solo is for business-minded people without finance knowledge. Daily operation,
+setup, corrections and report preparation must not require a finance person.
+An accountant later reviews reports; that does not make the accountant a
+prerequisite for operating Solo. Use representative non-finance owners to test
+this requirement. Optional advanced access must not complicate their default
+journey. Solo remains fully local/offline for its supported everyday work.
 
-## Relationship to existing plans
+Team supports fuller business operations and accountants/CFOs while retaining
+approachable workflows. Its role/view-specific presentation never grants posting
+permissions or bypasses server authority. The established offline POS contract
+is retained.
 
-The [commercialisation plan](../COMMERCIALISATION_IMPLEMENTATION_PLAN.md) continues to govern M1–M4 release acceptance. P0–P7 are internal evolution phases and must not be confused with those milestones or older Phase 2/Phase 3 backend implementation labels. Work requested under this programme follows the evolution sequence, with the existing release gates retained.
+## Next bounded work
 
-Solo's ordinary operation must not require this backend, a cloud account or recurring internet access. Team's simple workflow remains available; collaboration does not force advanced ERP processes. Existing supported features, valuation methods, currencies and customisations stay in their editions. A technical upgrade must not silently recalculate posted history.
+Read the consolidation evidence, then execute P0 using the linked prompt across
+the two apps and the backend. Capture missing evidence and current usability
+gaps before P1. M0 does not complete the entire preservation baseline or the
+owner usability requirements. The existing [commercialisation plan](../COMMERCIALISATION_IMPLEMENTATION_PLAN.md)
+and [release evidence](../release/SOLO_RELEASE_READINESS.md) retain their gates;
+historical results and platform identities in legacy documents must be refreshed
+for the new apps. Follow [CI policy](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/blob/main/docs/CI_POLICY.md) for proportionate validation.
+
+Keep customer deployment dates, real datasets and source mappings outside these
+shared public product documents. Use neutral requirements and synthetic fixtures.

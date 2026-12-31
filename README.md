@@ -1,10 +1,19 @@
 # mercantis.hub.flutter
 
+> **Application consolidation — 31 December 2026:** current product development
+> moves to [Atlas Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter)
+> and [Atlas Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter).
+> Each is one complete Flutter app with Core and Hub integrated in its source.
+> Solo has a plain-language owner interface; Team has a fuller business/finance
+> interface. See the [revised architecture and implementation plan](docs/evolution/README.md).
+> This repository retains the legacy source and history. The information below
+> describes that legacy application; use the new repositories for current builds.
+
 Full ERP application shell built on [mercantis.core.flutter](https://github.com/kevinbusuttil/mercantis.core.flutter).
 
 ## Atlas architecture evolution
 
-The [evolution guide](docs/evolution/README.md) contains the canonical [architecture revision 0.6](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [P0–P7 implementation plan revision 1.4](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
+The [evolution guide](docs/evolution/README.md) contains the retained [architecture revision 0.8](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [M0/P0–P7 implementation plan revision 1.6](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
 
 For architecture-evolution work, start with **P0: preserve and establish the working baseline**. Preserve existing functionality, keep Flutter, and keep Solo simple, standalone and fully usable offline. Phase 0 does not implement the Rust migration. The commercial release gates below remain in force; evolution phases do not mark a release ready.
 
