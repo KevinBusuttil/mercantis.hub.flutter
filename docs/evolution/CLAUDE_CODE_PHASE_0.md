@@ -1,6 +1,6 @@
 # Claude Code prompt — Atlas evolution Phase 0
 
-Updated 30 December 2026 for architecture revision 0.3 and plan revision 1.1.
+Updated 31 December 2026 for architecture revision 0.4 and plan revision 1.2.
 
 Use the following prompt in a Claude Code session with `mercantis.hub.flutter` as the coordinating repository and access to Core and the Team backend.
 
@@ -18,8 +18,8 @@ Work across:
 
 Read applicable `AGENTS.md`/`CLAUDE.md` instructions, then the Hub's:
 
-1. `docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md` — architecture revision 0.3, especially sections 6.1, 7 and 10.1.
-2. `docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md` — plan revision 1.1, P0 requirements, ACC-01–ACC-08 and later-phase boundaries.
+1. `docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md` — architecture revision 0.4, especially sections 6.1–6.3, 7 and 10.1.
+2. `docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md` — plan revision 1.2, P0 requirements, ACC-01–ACC-09 and later-phase boundaries.
 3. `docs/evolution/README.md` and the companion repository guides.
 4. Existing commercialisation plan, Team posting-authority policy and release evidence relevant to the baseline.
 
@@ -69,11 +69,17 @@ If tooling, repository access or devices are unavailable, finish independent ins
 
 ## P0.4 — accounting, stock reconciliation and import evidence
 
-Use the plan's ACC-01–ACC-08 catalogue. Cover direct and separated sales; partial/multiple deliveries and cross-period invoicing; late cost changes and returns; count differences with intervening movements; cost adjustments when no stock remains; write-downs/reversals; period review and stock-to-GL reconciliation; and historical import continuity.
+Use the plan's ACC-01–ACC-09 catalogue. Cover direct and separated sales; partial/multiple deliveries and cross-period invoicing; late cost changes and returns; count differences with intervening movements; cost adjustments when no stock remains; write-downs/reversals; period review and stock-to-GL reconciliation; and historical import continuity.
 
 For each case, record separately: **observed baseline**, **independent expectation under the current policy**, and **target requirement/gap**. Run the existing supported flow where possible. If a target is absent, document the intended journal/quantity relationships and later owner without implementing it or presenting a theoretical journal as executed output. Do not insist on ten rather than six GL lines: verify economic events, dates, source allocations and amounts. Same-day totals alone do not prove that physical/financial history was preserved.
 
 Inspect how invoice quantities map to physical movements and interim vouchers, whether partial invoicing clears original interim amounts, and whether later cost settlement is distinct from financial invoicing. Include permitted invoice-before-movement flows where supported. Record the current FIFO and moving-average rules independently. The 100-unit receipt at €10, 60-unit issue, then €12 supplier cost produces the target €80 inventory / €120 COGS adjustment only under the FIFO fixture assumptions in the architecture; do not impose it on another policy or historic book.
+
+For ACC-09, map where original physical cost, original financial cost and individual adjustment/reversal history are stored for each applicable movement and allocated quantity. Capture source links, exact amounts/currency, quantity, effective/recorded dates, policy, adjustment basis and GL voucher/posting status. Distinguish zero cost, an absent/not-applicable stage and unavailable legacy history; do not fabricate missing data. Record whether summaries retain sufficient detail for original/as-of/latest results and whether provisional adjustments are absorbed without being counted again on financial update.
+
+Use architecture section 6.2's synthetic examples: physical €1,000, financial €1,200, later adjustment €100 gives €1,300; the separate partial variant with 40 units invoiced at €12 and 60 still at €10 gives €1,080. Add sequential dated adjustments/reversal, cutoffs before invoicing and before a later adjustment, and genuine zero-cost cases. A receipt-only cutoff must use the applicable provisional basis rather than a future invoice cost. Execute only current supported paths and record future requirements as gaps, never as fabricated test results.
+
+Assess the current normal cost view and any detail view separately. The target requires cost history internally even when hidden in the UI: default current cost/value and a provisional indicator, with authorised optional detail for original amounts, dates and adjustments. Record whether visibility changes affect capture, calculations or exports, and whether supported history/report viewing and local backup/restore work offline. If the view, history or offline path is absent, document that gap and its later owner. Do not add columns, a new schema, adjustment logic or UI during P0.
 
 For stock counts, record count cutoff, movement handling, baseline revalidation, valuation basis, gain/loss accounts and preservation of unaffected layers. Use the isolated 100-to-98 units at €10 example: shortages debit €20, inventory credit €20. Keep a cost correction or write-down separately explained. Assess write-down/allowance and reversal behaviour, including retention of underlying cost, applicable limits and later sale/disposal without duplicating the loss.
 
@@ -89,7 +95,7 @@ Keep canonical results under Hub `docs/evolution/phase-0/`:
 - `BASELINE_MANIFEST.json` with versions and compatibility findings.
 - `REFERENCE_BOOKS.md` plus indexed, reproducible synthetic inputs and machine-readable results where available.
 - `SOLO_OFFLINE_BASELINE.md` with evidence, limitations and device checks still owed.
-- `ACCOUNTING_AND_STOCK_BASELINE.md` with ACC-01–ACC-08 evidence, existing/target policy distinctions, understandable posting examples and CFO report requirements.
+- `ACCOUNTING_AND_STOCK_BASELINE.md` with ACC-01–ACC-09 evidence, physical/financial/adjustment storage mappings, existing/target policy distinctions, optional-detail/offline findings, understandable posting examples and CFO report requirements.
 - `PERFORMANCE_BASELINE.md` with existing-path measurements or explicit unavailability and a reproducible future benchmark specification.
 - `P0_REPORT.md` with findings, checks executed, pre-existing failures, open evidence and next eligible work.
 
@@ -97,7 +103,7 @@ Keep executable fixtures/utilities in the appropriate repository's established t
 
 Run relevant existing tests locally, in bounded groups, and verify any added capture utilities. Use available caches. Do not dispatch CI, run a full platform build matrix, change workflow configuration or upgrade dependencies merely to produce this baseline. Record failed pre-existing tests without fixing production code in this phase.
 
-P0 is complete only when discovered features are classified, representative supported flows have reproducible executed baselines, compatibility/persisted formats are identified, ACC-01–ACC-08 each have an honest evidence/gap classification, and findings/limitations are distinguished from regressions. A documented future feature gap does not require implementing that feature to finish P0; missing required execution evidence for existing representative flows remains open. Keep broader device/pilot acceptance separate. No live-data migration, new import engine, change to financial calculations, new schema, engine extraction, UI replacement, feature removal, production deployment or automatic progression to P1 is authorised by this prompt. An existing import exercised on disposable synthetic fixtures is baseline evidence only.
+P0 is complete only when discovered features are classified, representative supported flows have reproducible executed baselines, compatibility/persisted formats are identified, ACC-01–ACC-09 each have an honest evidence/gap classification, and findings/limitations are distinguished from regressions. A documented future feature gap does not require implementing that feature to finish P0; missing required execution evidence for existing representative flows remains open. Keep broader device/pilot acceptance separate. No live-data migration, new import engine, change to financial calculations, new schema, engine extraction, UI replacement, feature removal, production deployment or automatic progression to P1 is authorised by this prompt. An existing import exercised on disposable synthetic fixtures is baseline evidence only.
 
 Commit meaningful task changes and open draft PRs in repositories that changed, with a coordinating Hub report linking them. Do not merge or push directly to main. Continue routine work without asking for repeated confirmation; stop dependent work only for a material unresolved requirement or unavailable necessary access, and record the precise constraint.
 

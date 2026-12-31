@@ -1,10 +1,10 @@
 # Neuradix Atlas — architecture and product boundaries
 
-Busuttil Technologies Limited · 30 December 2026 · Architecture revision 0.3
+Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.4
 
 Status: target architecture and implementation requirements. This document replaces the initial independent-platform brief with an evolution of existing Atlas. No application changes or new acceptance results are claimed. The original filename is retained; the revision in this header identifies the design version.
 
-Revision 0.3 makes the physical/financial posting lifecycle, stock reconciliation operations, accountant-facing reporting and historical import requirements explicit. It retains all existing functionality, edition and offline preservation commitments.
+Revision 0.4 requires physical cost, original financial cost and individual adjustment history internally, with simple default presentation and optional cost detail. It builds on revision 0.3's accounting, stock reconciliation and historical-import decisions and retains all functionality, edition and offline preservation commitments.
 
 Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`. The earlier architecture review remains a dated assessment of the inspected code.
 
@@ -121,7 +121,7 @@ Keep flexible draft documents, extension data and immutable posted snapshots. In
 | Inventory dimensions | Canonical enabled warehouse/location/batch/serial/status combinations | Extend company/item/warehouse positions only when the capability is enabled |
 | Inventory movement | Dated physical quantity event linked to its source line | Preserve current stock ledger history and introduce compatible views |
 | Financial inventory update | Invoiced quantities allocated to physical movements, with their own dates, amounts and vouchers | Separate physical fulfilment, financial invoicing and cost-settlement state |
-| Inventory value | Initial value and dated value-only adjustments linked to movements | Add explicit adjustment and attribution records |
+| Inventory value | Physical cost, original financial cost and individual dated adjustments per applicable movement/allocated quantity | Preserve original cost bases; derive current/as-of values and optional summaries from traceable history |
 | Costing | Receipt layers and issue allocations with method/version provenance | Replace repeated history reconstruction incrementally |
 | Reservations and balances | Commitments distinct from actual quantities; reconcilable current balances | Maintain transactionally and provide rebuild/reconciliation tools |
 | Customer/supplier entries | Invoice/payment/adjustment entries linked to dated settlements | Existing shared party-transaction table may remain with stronger constraints |
@@ -147,6 +147,36 @@ Where the configured workflow uses interim accounting, support received-but-not-
 Use versioned posting policies for accounts, interim postings, revenue/expense recognition, tax timing and cost attribution. Invoice date alone is not a universal recognition rule. Preserve the policy and account identities used at posting. The selected FIFO/moving-average method and settlement cadence are separate from physical/financial event separation; copying AX's journal pattern alone does not reproduce its costs. Do not silently switch existing books to a new method or make manual periodic costing mandatory merely to resemble AX.
 
 For a direct Solo sale, a single **Post** action may commit physical movement, invoicing and payment effects atomically, without an order, dispatch form or user-managed interim stage. A separated workflow retains its own events and vouchers. Equal dates or a net-zero interim balance do not authorise collapsing imported historical vouchers or losing their audit trail. The same calculation and posting rules must be available locally without a service dependency.
+
+### 6.2 Mandatory internal cost history
+
+Every applicable stock movement and financially allocated quantity must retain three distinct kinds of information. These are required domain facts, independent of whether the UI shows their details:
+
+| Internal fact | Meaning | User-facing detail label |
+| --- | --- | --- |
+| Physical cost | Cost recorded at the physical receipt/issue, often provisional; retain the original amount used at that event | Cost at receipt/delivery |
+| Original financial cost | Stock cost originally recorded on financial update; for a sale this is inventory/COGS cost, not sales revenue or the customer invoice total | Originally posted financial cost |
+| Adjustment history | Individual later changes to the applicable cost basis, with source, date, allocation and accounting effect | Subsequent cost adjustments |
+
+Financially updated does not mean paid or finally costed. Keep movement, invoice and cost-settlement states distinct. Retain the amount and its quantity, currency, policy version, source line and effective/recorded dates. Record whether each effect was actually posted to the GL and its voucher; a provisional management value must not be presented as a GL balance.
+
+Store original facts and individual adjustment records durably. Each adjustment has an identity, signed amount, affected movement/quantity and cost basis, reason/source, effective posting date, recorded timestamp, policy version and voucher or explicit non-GL status. Corrections use linked reversal/correction records. Record how a provisional adjustment is cleared or absorbed at financial update so it is not counted again. A cumulative adjustment total may be cached, but cannot replace the underlying history or be an independently editable authority. Ordinary relational records are sufficient; reproducing AX's exact columns is not required.
+
+Determine applicability from events, statuses and allocated quantities, never from whether an amount is non-zero. Zero is a valid cost; a stage that has not occurred or does not apply is explicitly distinguished. When physical and financial updates occur together, they can share the same operation/reference and amount without extra vouchers or user steps. Preserve the stage meanings.
+
+Evaluate stages and allocated quantities as of the selected cutoff, not from today's invoice status. For a quantity financially updated by that cutoff, cost is its original financial cost plus the applicable adjustments posted through that cutoff. A view of what was known at an earlier time additionally filters recorded timestamps. For an uninvoiced quantity, use its applicable provisional basis. Never add the historical physical cost again for quantities already financially updated. Partial invoices require quantity-level allocation: original physical cost and the remaining uninvoiced physical balance are different measures. Write-downs/allowances remain separately identified so underlying cost and net carrying value reconcile.
+
+**Reference examples:** assume one receipt, no issues, tax or write-downs, and fully attributable costs. Receive 100 units at provisional €10: original physical cost €1,000. Invoice all 100 at €12: original financial cost €1,200. A later valid cost adjustment of €100 produces adjusted cost €1,300; the earlier €1,000 remains history, not another asset. In a separate partial-invoice variant, only 40 units are invoiced at €12 and 60 remain at provisional €10: current cost is €480 + €600 = €1,080. The report must not add the entire original €1,000 to the €480. Add dated adjustment/reversal and genuine zero-cost cases to the acceptance evidence.
+
+These facts must survive export, backup/restore and edition transitions. New typed paths must capture them; migration preserves every available source fact and explicitly labels unavailable legacy stages or allocation detail. Do not invent missing history, recalculate old postings or remove an existing usable workflow to manufacture completeness.
+
+### 6.3 Simple presentation, optional detail
+
+The normal cost view shows one clearly labelled current unit cost/value for its selected date and policy, with a provisional-cost indicator where relevant. Stock controllers primarily see quantities, availability and movement status; authorised users can open the cost history. CFO/accountant views additionally expose the provisional portion, original financial cost, dated adjustments and links to the GL reconciliation. Label any net carrying value after write-downs distinctly from underlying cost.
+
+A **Cost history** detail view uses the labels above and shows source documents, quantities, dates, reasons and vouchers. It must distinguish original, as-of and latest attributed cost; a latest-cost analysis must not silently replace a closed-period financial report. Hiding detail is a presentation preference, separate from permissions: it must not disable capture, change calculations or remove authorised API/export/audit access.
+
+Solo keeps its existing simple actions. Users do not enter three cost figures, create extra documents or run a manual close solely to populate history. Cost capture, calculation, history/report viewing, local export and recovery all execute offline with local storage and installed rules. No Team server, cloud account, recurring licence check or online costing service may become necessary. The same requirements apply to simple Team workflows, with existing server authority retained.
 
 ## 7. Inventory and reporting behaviour
 
@@ -277,7 +307,7 @@ Normal posting should use current balances and durable allocations rather than r
 
 User-established requirements are the Atlas evolution, preserved functionality, Flutter reuse as the working direction, Solo simplicity/standalone/offline operation, and separation of collaboration from process complexity. Exact crate layout, native bridge, decimal codec, initial valuation scope, hosting topology and first pilot remain implementation choices to validate. No delivery date or completion percentage is asserted.
 
-Revision 0.3 additionally adopts explicit physical/financial/cost events, separate stock count/cost/write-down/period-review/migration meanings, CFO-readable reconciliation and efficient preservation of imported accounting history. Detailed posting templates and settlement cadence must be specified per policy without altering existing books implicitly. P0 records actual behaviour and gaps; it does not implement these new rules.
+The accounting decisions adopted in revision 0.3 remain in force. Revision 0.4 additionally makes the three-part cost history in section 6.2 mandatory internally and its detailed display optional under section 6.3. Detailed posting templates and settlement cadence must be specified per policy without altering existing books implicitly. P0 records actual behaviour and gaps; it does not implement these new rules.
 
 Engineering owns implementation evidence and regression results. The product owner owns business workflow choices and release acceptance; domain reviewers check financial examples. These are milestones for future implementation, not additional permission requests for preparing this document.
 
