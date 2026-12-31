@@ -1,5 +1,10 @@
 # Atlas Team 1.0 — scope freeze and pilot plan
 
+Current priority, 31 December 2026: **Team RC and Team 1.0 come first**.
+Follow [the Team delivery plan](TEAM_FIRST_DELIVERY_PLAN.md). The scope/evidence
+below is retained from the dated baseline and must be revalidated for the new
+Team executable. Prioritisation does not close these gates or require Solo GA.
+
 Status: frozen 23 October 2026. Changes to this scope need a written
 decision from Kevin. A capability is **in scope** only if it has passed end
 to end against the real backend. Everything else is **not advertised**:
@@ -26,7 +31,7 @@ its own.
 | Backup, encrypted off-site copy, restore drill into a clean isolated cluster, client resync after restore | Backend `scripts/restore_drill.sh`, CI `restore-drill` job, `docs/evidence/restore-drill-2026-10-23-local.md`. Hub E2E: cursor ahead of the server's head triggers a full re-pull. C4: a changed server history is detected by hash chain even after the log grows past the device; devices recover without a wipe. `docs/team/TEAM_RESTORE_RECOVERY.md`, 8 restore scenarios on PostgreSQL. Device run PENDING |
 | Health and readiness, structured logs with request ids, backup-age monitor | Backend `/ready`, `scripts/monitor.sh`, `docs/OPERATIONS.md` |
 | App and server compatibility: a versioned protocol contract; an app will not sync with a server that lacks what it needs, and a server can refuse outdated apps with an update message | Backend `contract/team_protocol.json`, `tests/protocol.rs`. Hub `test/team_protocol_test.dart`, hub E2E `team_protocol_e2e_test.dart`. See `TEAM_PROTOCOL_CONTRACT.md` |
-| Every hub change is tested end to end against one pinned backend commit, with drift checks on the shared fixtures and the protocol contract | Hub CI job `team-e2e` (`tool/team_backend.pin`) |
+| Client/backend release pairing, with shared-fixture and protocol drift checks | `tool/team_backend.pin`; the new app retains Team E2E in the explicit `full-acceptance.yml` workflow. Run it for affected authority/protocol/storage work and release candidates under `docs/CI_POLICY.md`; normal unit CI is not backend acceptance |
 
 ## 2. Not in Team 1.0 (not advertised until verified end to end)
 
@@ -72,10 +77,15 @@ devices are active at the same time, and stock is in scope.
 **Duration.** Four weeks of live use, including one month-end.
 
 **Setup (week 0).**
-- Migrate the customer's opening data in Solo and reconcile it. Then use
-  Team › **Move these books to Atlas Team…** (`SOLO_TO_TEAM_MIGRATION.md`).
-  A Solo book with issued documents cannot connect directly. Record the
-  completion notice and keep the safety backup.
+- Select and validate the pilot's take-on route. A fresh business can use the
+  Team company-creation path, with its setup and initial balances reconciled.
+  For an existing posted Solo book, use the supported **Move these books to
+  Atlas Team…** flow (`SOLO_TO_TEAM_MIGRATION.md`), record the completion and
+  retain the safety backup. A book with issued documents cannot simply connect.
+  Using that migration component does not require a commercial Solo release.
+  Direct Team historical/opening import is not assumed to exist: if required by
+  the chosen business, record and resolve that Team delivery gap first. Retain
+  transfer/recovery acceptance for every migration route still advertised.
 - Create members with their real roles, register their devices, and set a
   till series for every register.
 - Configure the nightly encrypted backup, the monitor and the external

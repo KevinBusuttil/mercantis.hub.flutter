@@ -1,10 +1,10 @@
 # Neuradix Atlas — architecture and product boundaries
 
-Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.8
+Busuttil Technologies Limited · 31 December 2026 · Architecture revision 0.9
 
 Status: target architecture and implementation requirements. This document replaces the initial independent-platform brief with an evolution of existing Atlas. No application changes or new acceptance results are claimed. The original filename is retained; the revision in this header identifies the design version.
 
-Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`, plan revision 1.6. The earlier architecture review remains a dated assessment of the inspected code. The canonical product documents are maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`; Team carries an identical versioned copy.
+Companion: `Neuradix_Atlas_Evolution_Implementation_Plan.md`, plan revision 1.7. The earlier architecture review remains a dated assessment of the inspected code. The canonical product documents are maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`; Team carries an identical versioned copy.
 
 Revision 0.4 defines the commercial product boundary: a shared Atlas core, configurable capabilities, reusable migration adapters and customer deployment profiles. Customer migration dates, mappings, pilots and handover plans are maintained in separate customer documents. This architecture retains the reusable import and continuity requirements. All new capabilities remain proposed until implemented and verified.
 
@@ -15,6 +15,8 @@ Revision 0.6 makes stock closing adjustments visible in the ordinary stock ledge
 Revision 0.7 makes independent use by a business owner without finance knowledge a mandatory Solo product requirement. Section 2.3 defines owner-facing journeys, accountant handover and the usability acceptance boundary. This specifies intended behaviour; it does not claim an implemented UI change, repository consolidation or completed user testing.
 
 Revision 0.8 adopts the owner's two edition repositories, each containing one complete Flutter app with Core and Hub integrated as internal source. Section 2.4 defines the distinct interfaces and shared maintenance contract. `CONSOLIDATION_STATUS.md` records actual implementation and validation. The wider Rust, accounting and owner-usability targets retain their own acceptance gates.
+
+Revision 0.9 records Team as the current delivery priority. Section 2.5 separates Team delivery gates from deferred Solo work while retaining both editions' product guarantees.
 
 ## 1. Product commitments
 
@@ -146,6 +148,23 @@ Executable identities are `com.neuradix.atlas.solo` and `com.neuradix.atlas.team
 The Team executable cannot fall back to local official accounting when its Team session is absent or removed. Preserve the existing defined offline POS behaviour for a configured Team connection. Solo starts, works and recovers locally without this service. Existing optional Solo-to-Team tooling remains available while cross-application handover is qualified.
 
 The shared embedded Rust engine remains a later staged change, reusable between local Solo and the server. Source consolidation does not establish completion of that migration, all plain-language owner journeys, accountant-report period coverage or commercial acceptance. Those limitations remain explicit in the implementation plan and consolidation status.
+
+### 2.5 Current delivery priority — Team first
+
+Team is the active delivery focus until the product owner changes priority.
+Develop and qualify the Team application and backend first; target Team RC and
+Team 1.0 before resuming the Solo release programme. The existing M1/M2 Solo
+milestone numbers and canonical-document location do not make Solo a prerequisite.
+See [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md).
+
+Solo remains supported by necessary preservation and shared-code fixes. Its
+non-finance audience, independent local operation and offline guarantees remain
+requirements. Dedicated Solo UX, accountant-handover expansion, user trials and
+embedded Rust rollout are deferred, not cancelled or marked accepted. A Team
+release must satisfy its own financial, operational, security, recovery, native
+and pilot gates without waiting for Solo-specific acceptance. Shared domain and
+contract changes retain the applicable parity/compatibility checks; a future
+capability is not advertised in Solo until qualified on its local host.
 
 ## 3. Verified starting point
 

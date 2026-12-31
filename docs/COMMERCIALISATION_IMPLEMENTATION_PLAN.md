@@ -1,16 +1,18 @@
 # Neuradix Atlas — Commercialisation Implementation Plan
 
+> **31 December 2026 consolidation:** the [current architecture](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and [implementation plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the two complete Solo/Team Flutter repositories and supersede the former separate Core/Hub ownership. Solo targets owners without finance knowledge; independent use is an acceptance requirement. Existing commercial release gates below remain in force. See [implemented scope and validation](evolution/CONSOLIDATION_STATUS.md).
+
 **Status:** canonical implementation sequence for commercial readiness  
-**Date:** 2026-09-13  
+**Date:** 2026-09-13; delivery priority revised 2026-12-31\
 **Baseline reviewed:** `main` at `35f41dd847890ff1ec9aed3c63cb1dc54534dde6`  
-**Applies to:** `mercantis.hub.flutter` and, where explicitly stated, `mercantis.core.flutter` / Atlas Team backend  
+**Applies to:** `neuradix.atlas.team.flutter`, `neuradix.atlas.solo.flutter` and Atlas Team backend; legacy Core/Hub are source references\
 **Primary audience:** product owner, Claude Code, ChatGPT/Codex, maintainers and reviewers
 
-**Architecture-evolution companion, updated 31 December 2026:** [architecture revision 0.4](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and the [P0–P7 evolution plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the newly requested internal evolution of Atlas. For that work, begin with [Phase 0](evolution/CLAUDE_CODE_PHASE_0.md). These documents preserve Solo's standalone/offline product boundary and existing functionality. They do not replace the M1–M4 commercial release gates or imply that pending device/pilot acceptance is complete. Earlier roadmap implementation details are a baseline; the new architecture defines the evolution target.
+**Architecture-evolution companion, updated 31 December 2026:** [architecture revision 0.9](evolution/BTL_Rust_ERP_Architecture_v0_1.md) and the [P0–P7 evolution plan](evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) govern the newly requested internal evolution of Atlas. For that work, begin with [Phase 0](evolution/CLAUDE_CODE_PHASE_0.md). These documents preserve Solo's standalone/offline product boundary and existing functionality. They do not replace the M1–M4 commercial release gates or imply that pending device/pilot acceptance is complete. Earlier roadmap implementation details are a baseline; the new architecture defines the evolution target.
 
-> This document is the execution roadmap for taking Atlas from its current state to a commercially ready **Atlas Solo**, then to a commercially ready **Atlas Team**.
+> This document is the execution roadmap for taking Atlas from its current state to a commercially ready **Atlas Team first**, with **Atlas Solo delivery deferred for the time being**.
 >
-> `docs/ROADMAP_V2_SOLO_TEAM.md` records the existing strategic Solo/Team baseline. Its older eight-phase sequencing is superseded by this document for commercial implementation priority and release gating. For the architecture-evolution programme, revision 0.4 defines the target architecture and the P0–P7 plan defines its implementation sequence; the M1–M4 release gates remain in force.
+> `docs/ROADMAP_V2_SOLO_TEAM.md` records the existing strategic Solo/Team baseline. Its older eight-phase sequencing is superseded by this document for commercial implementation priority and release gating. For the architecture-evolution programme, revision 0.9 defines the target architecture and the P0–P7 plan defines its implementation sequence; the M1–M4 release gates remain in force.
 
 ---
 
@@ -18,16 +20,23 @@
 
 Reach commercial readiness with the **fewest credible milestones** while avoiding further breadth-first feature expansion.
 
-There are four milestones only:
+There are four milestones; their existing IDs are retained. The active order is:
 
-1. **M1 — Atlas Solo Product Hardening**
-2. **M2 — Atlas Solo Commercial Release**
-3. **M3 — Atlas Team Multi-user Authority**
-4. **M4 — Atlas Team Commercial Release**
+1. **M3 — Atlas Team Multi-user Authority / Team RC**
+2. **M4 — Atlas Team Commercial Release / Team 1.0**
+3. **M1 — Atlas Solo Product Hardening — deferred**
+4. **M2 — Atlas Solo Commercial Release — deferred**
+
+The product owner's 31 December 2026 decision supersedes the former Solo-first
+sequence. Use the [Team delivery plan](team/TEAM_FIRST_DELIVERY_PLAN.md). Solo RC,
+GA and Solo-only usability/pilot work do not gate Team. Common correctness,
+accessibility, onboarding, recovery and support obligations still apply to Team
+and must be qualified there. Shared-source maintenance and necessary Solo fixes
+continue; dedicated Solo development resumes when reprioritised.
 
 The governing rule is:
 
-> Do not add a new vertical, major module, integration family or AI feature while an earlier commercialisation milestone has an open release blocker unless the work directly removes that blocker.
+> Do not add a new vertical, major module, integration family or AI feature while the active Team RC/GA milestone has an open release blocker unless the work directly removes that blocker.
 
 The product already has substantial ERP depth. Commercial readiness now depends primarily on usability, migration, recovery, offline reliability, release engineering, supportability and — for Team — server-side authority and security.
 
@@ -769,7 +778,7 @@ Do not market Solo as multi-user Team, an always-on integration host, or an appr
 
 Add a production-grade coordination/authority backend while preserving the local-first client.
 
-M3 is the largest remaining technical milestone. The release target is an **Atlas Team Release Candidate**, not yet broad commercial GA.
+M3 is the active milestone. Refresh current evidence and close remaining Team blockers; do not reimplement already verified foundations. The release target is an **Atlas Team Release Candidate**, not yet broad commercial GA.
 
 ---
 
@@ -999,7 +1008,7 @@ and container-only.
 
 ## 12. M3 release gate — Atlas Team RC
 
-Run a two-user/two-device acceptance scenario with forced concurrency and intermittent connectivity.
+Run a two-user/two-device acceptance scenario with forced concurrency and intermittent connectivity. M1/M2 Solo completion is not a prerequisite. Qualify the applicable shared client usability, accessibility, installation, recovery and support checks in the Team app. Historical automated checkmarks below require current app/backend evidence; they do not establish native or human acceptance.
 
 M3 is complete only when:
 
@@ -1168,6 +1177,8 @@ Force rather than avoid:
 
 ## 15. M4 release gate — Atlas Team 1.0
 
+M4 follows Team RC, not Solo GA. Its production, native package, migration, support and pilot obligations remain required for the declared Team scope.
+
 - [ ] Real Team customer migrated successfully.
 - [ ] Multiple users/devices operated concurrently for a representative period.
 - [ ] Official accounting/stock remained consistent under concurrency.
@@ -1242,26 +1253,23 @@ The agent MUST:
 5. Follow any applicable `AGENTS.md` if present.
 6. Preserve unrelated user changes using an isolated branch/worktree where possible.
 7. Re-verify whether the stated gap still exists on current `main`; do not implement stale roadmap work blindly.
-8. Select the **earliest incomplete work package** whose prerequisites are satisfied.
+8. Select the **earliest incomplete Team work package** whose prerequisites are satisfied, following the active priority in section 18.2; do not resume deferred Solo work solely because M1/M2 have lower IDs.
 9. Keep the increment bounded: one coherent acceptance improvement, with code + tests + docs.
 
 ### 18.2 Implementation priority
 
-Unless explicitly redirected by the product owner:
+The current product-owner direction is **Team first**:
 
-```text
-M1.1 Commercial acceptance baseline
- -> M1.2 UX/onboarding/mobile
- -> M1.3 Migration/opening data
- -> M1.4 Backup/restore
- -> M1.5 Offline/adversarial QA
- -> M1.6 Release/supportability
- -> M2 real Solo pilot work
- -> M3 Team authority
- -> M4 Team commercial operations
-```
+1. Refresh Team acceptance/compatibility evidence using the consolidated app and pinned backend (the Team-scoped P0 baseline).
+2. Close M3 Team RC blockers, including the applicable shared client requirements and real multi-user/device acceptance.
+3. Close M4 operational, release and pilot blockers and qualify Team 1.0.
+4. Reassess Solo M1/M2 when the product owner restores its delivery priority.
 
-Within a work package, fix `BLOCKER-*` items before `PILOT`, and `PILOT` before `POST-GA`.
+Within the active Team scope, fix `BLOCKER-TEAM-RC` before `BLOCKER-TEAM-GA`,
+then `PILOT` and `POST-GA`, respecting actual dependencies. Shared correctness,
+security, compatibility and data-preservation fixes still reach Solo. Dedicated
+Solo UX/features and Solo pilot/release work wait. Full-program P0 or P5 Solo
+completion is not an implicit gate on an otherwise qualified Team increment.
 
 ### 18.3 Definition of done for an increment
 
@@ -1306,23 +1314,18 @@ An implementation agent MUST NOT mark a gate complete solely because:
 
 ## 19. The next increment
 
-The default next implementation increment is:
+The default next increment is **refresh the Team acceptance baseline on the
+consolidated app and its pinned backend**, as specified in the
+[Team delivery plan](team/TEAM_FIRST_DELIVERY_PLAN.md#next-bounded-increment).
+Use the [Team-scoped P0 prompt](evolution/CLAUDE_CODE_PHASE_0.md).
 
-### `M1.1 — Atlas Solo commercial acceptance baseline`
+Record exact revisions and pins, verify supported onboarding/roles/commands and
+reports against the real backend in a disposable environment, classify current
+Team RC/GA gaps, and select the next unblocked Team implementation package.
+Do not repeat M0 or assume historical status statements prove current readiness.
+Keep Solo-only observations, polishing, pilots and embedded-host work deferred.
 
-Deliver, in one bounded PR:
-
-1. Add a machine-readable or clearly structured Solo 1.0 acceptance inventory/tracker.
-2. Map every Solo core capability in §3.1 to current source/tests/routes.
-3. Add or consolidate the canonical end-to-end Solo business fixture/tests where feasible.
-4. Identify reachable mocks/stubs in the Solo core path.
-5. Classify each uncovered gap as `BLOCKER-SOLO-RC`, `BLOCKER-SOLO-GA`, `PILOT` or `POST-GA`.
-6. Update this document only with evidence-backed status changes.
-7. End the PR with the exact next recommended M1 increment.
-
-Do **not** start a new vertical or Team feature in this increment.
-
-#### Blocker evidence recorded during the M1.2 increment (October 2026)
+#### Retained Solo blocker history — not the active work queue (October 2026)
 
 **Atlas Solo has no backup or restore path.**
 
@@ -1330,7 +1333,7 @@ Do **not** start a new vertical or Team feature in this increment.
 - A search of both repositories finds no backup, export-database or restore code and no test (`grep -ri "backup\|restore"` matches only a Team-connection comment and the chart-of-accounts repair).
 - So a lost or reset device loses the books, and the canonical M1.1 journey cannot complete its last two steps ("back up → restore into a clean installation").
 
-This is `BLOCKER-SOLO-RC`. The recommended order is unchanged (M1.1 first), but M1.1's inventory must record this gap, and M1.4 (§ "Backup, restore and disaster recovery") should follow immediately after.
+This is `BLOCKER-SOLO-RC`. The historical Solo recommendation was M1.1 followed by M1.4. The current Team-first order above supersedes that scheduling instruction; preserve the Solo finding for its own release gates.
 
 **Update (Solo data-safety increment, October 2026):** backup and restore now exist and pass an automated clean-folder drill (see M1.4 status). The blocker is **narrowed, not closed**. The physical-device drill remains `BLOCKER-SOLO-RC` until it is executed and recorded in [SOLO_ACCEPTANCE_MATRIX.md](SOLO_ACCEPTANCE_MATRIX.md). The other residual issues from that increment are classified there.
 
@@ -1340,9 +1343,9 @@ This is `BLOCKER-SOLO-RC`. The recommended order is unchanged (M1.1 first), but 
 
 | Milestone | Purpose | Exit product |
 |---|---|---|
-| **M1 — Solo Product Hardening** | usability, migration, recovery, offline QA, release/supportability | Atlas Solo RC |
-| **M2 — Solo Commercial Release** | real customer proof and commercial operations | Atlas Solo 1.0 |
-| **M3 — Team Multi-user Authority** | identity, sync, roles, authoritative posting/stock/accounting | Atlas Team RC |
-| **M4 — Team Commercial Release** | integrations, operations, security and real multi-user proof | Atlas Team 1.0 |
+| **M3 — Team Multi-user Authority (active first)** | identity, sync, roles, authoritative posting/stock/accounting and Team client acceptance | Atlas Team RC |
+| **M4 — Team Commercial Release (next)** | integrations, operations, security and real multi-user proof | Atlas Team 1.0 |
+| **M1 — Solo Product Hardening (deferred)** | usability, migration, recovery, offline QA, release/supportability | Atlas Solo RC |
+| **M2 — Solo Commercial Release (deferred)** | real customer proof and commercial operations | Atlas Solo 1.0 |
 
 The roadmap deliberately stops at four milestones. New feature families should be scheduled against these release gates rather than creating new pre-commercialisation phases.

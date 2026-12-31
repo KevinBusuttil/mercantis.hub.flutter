@@ -1,8 +1,8 @@
 # Neuradix Atlas — phased evolution plan
 
-31 December 2026 · Plan revision 1.6 · Status: phased programme; consolidation evidence tracked separately
+31 December 2026 · Plan revision 1.7 · Status: phased programme; consolidation evidence tracked separately
 
-Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.8. The filename is retained for continuity. Core/Hub source is consolidated into the Solo and Team Flutter applications while the existing Team backend continues. The canonical plan is maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`, with an identical versioned Team copy.
+Companion to **BTL_Rust_ERP_Architecture_v0_1.md**, internal architecture revision 0.9. The filename is retained for continuity. Core/Hub source is consolidated into the Solo and Team Flutter applications while the existing Team backend continues. The canonical plan is maintained in `KevinBusuttil/neuradix.atlas.solo.flutter`, with an identical versioned Team copy.
 
 Revision 1.2 positions this as the commercial product roadmap for multiple independent customers. It keeps reusable historical-import and adapter capabilities in the product, while customer dates, mappings, pilots and cutover workstreams move to separate deployment plans. Existing Solo/Team, offline, preservation and CI requirements remain applicable. No implementation or migration acceptance is claimed by this document update.
 
@@ -13,6 +13,8 @@ Revision 1.4 adds explicit stock-ledger closing adjustments, before-and-after co
 Revision 1.5 makes Solo's independent use by an owner without finance knowledge an explicit acceptance requirement. Architecture section 2.3 governs P0.7, P4.9, P4.10 and P7.5 below. It adds owner usability and accountant-handover evidence without claiming implementation, repository consolidation or completed user tests.
 
 Revision 1.6 adds M0: source consolidation into `neuradix.atlas.solo.flutter` and `neuradix.atlas.team.flutter`, each a complete single-package Flutter application with a distinct interface. `CONSOLIDATION_STATUS.md` records implementation and test evidence. M0 does not imply completion of P0's full preservation baseline, the Rust migration, financial enhancements or layperson usability acceptance.
+
+Revision 1.7 applies the product owner's Team-first priority. Team delivery proceeds through its applicable dependencies and release gates; Solo-only implementation and user acceptance are deferred without removing their requirements.
 
 ## 1. Outcome and product guarantees
 
@@ -72,6 +74,32 @@ P0–P7 is the commercial product roadmap. Section 11 defines reusable migration
 
 Kevin owns product boundaries, reusable capability priorities, costing-policy decisions and product release acceptance. Engineering owns implementation evidence. An independent reviewer checks financial invariants and recovery; operators/accountants validate declared business scenarios. Each customer's business/accounting owner separately accepts its migration data and operational handover. Where one person performs several roles, record that fact and obtain a second review for financial cutovers.
 
+### 2.0 Current execution order — Team first
+
+Follow the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md). Refresh the
+Team-relevant P0 evidence in the consolidated Team app and pinned backend first,
+then address the earliest unblocked Team RC/GA gap. Commercial milestone order is
+M3 (Team RC), then M4 (Team 1.0); M1/M2 (Solo RC/GA) are deferred. Keep the IDs.
+
+For an evolution capability selected for Team, preserve its actual dependency
+chain: Team/shared P0 → applicable P1 contracts → P2/P3/P4 implementation →
+Team P6 recovery/upgrade → Team P7 acceptance. The full evolution programme is
+not a prerequisite for commercial work on the stable current implementation.
+
+Solo-only P0.7, P4.9/P4.10, P5 and P7.5 work waits. P1.3 native embedding and
+Solo-specific storage/recovery ports wait unless a shared change needs that
+evidence; retain embedded-compatible contracts and the working Solo engine.
+Do not apply a global P1/P0 exit label to block Team solely on those deferred
+Solo deliverables. Record Team-scoped readiness and full-program completion
+separately. No shared correctness, Team integration or data-preservation gate
+is waived. Team reports, exports and role-appropriate usability remain required.
+
+Port changes to existing common Flutter source and fixtures to both repositories
+with relevant regression checks. Team backend-only implementation and rollout
+need not wait for a Solo release. Preserve current local/offline behaviour;
+future Solo feature claims require local evidence. Solo's no-finance-user rule
+remains mandatory when its delivery work resumes.
+
 ### 2.1 M0 — Core/Hub consolidation and edition interfaces
 
 1. Record Core/Hub revisions, actual dependency pins, licenses, data identities and tests. Preserve both Git histories and existing fixtures. Compare the selected Core package source with Hub's pinned revision before importing it.
@@ -99,6 +127,8 @@ After M0, references below to Core mean the integrated `lib/platform/core` / `li
 - **P0.7 Owner usability baseline:** observe representative users without finance training attempting standard setup, invoicing, receipts, bills/expenses, payments, corrections and accountant-report preparation using only the app's guidance. Record required accounting knowledge, assistance requests, confusing labels and unnecessary choices. Inventory the reports and supporting records needed by the accountant separately. Preserve working features while explicitly tracking existing usability gaps.
 
 P0.2 also retains [ACC-01–ACC-09 and their accounting controls](ACCOUNTING_BASELINE_CASES.md). Classify R01–R15, M01–M06 and C01–C10 with numeric fixtures N1–N5 as observed baseline, independently calculated expectation and future gap. P0.6 captures the labels and workflows; unsupported closing/return targets remain unimplemented. Record the accounting, return and closing findings in `ACCOUNTING_AND_STOCK_BASELINE.md`; record measured existing-path performance or explicit unavailability in `PERFORMANCE_BASELINE.md`.
+
+**Priority scope:** establish Team-relevant execution evidence first and retain Solo preservation/compatibility checks for shared code. Solo-only observations may be recorded as deferred under section 2.0; this permits a Team-scoped baseline, not a claim that the full P0 exit below is complete.
 
 **Outputs:** a feature-preservation matrix, reference datasets, expected reports, current-version manifest, capability/extension map, owner-usability findings and a short decision log. Each feature row has edition, entry point, current evidence, known limitation, owning component, replacement work package and acceptance case.
 

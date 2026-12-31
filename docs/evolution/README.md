@@ -1,5 +1,11 @@
 # Atlas evolution — legacy Hub reference
 
+**Current priority — 31 December 2026:** Team app/backend delivery first.
+Follow the [Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md); Team RC/GA precede deferred
+Solo release work. Preserve shared correctness and Solo's independent/offline,
+non-finance-user requirements. This priority change does not complete any
+release or device/pilot gate.
+
 This repository retains a snapshot of the revised architecture and plan for
 continuity. Maintain the canonical documents in the new Solo repository and
 port them to Team. The application code here remains the historical Hub source.
@@ -10,8 +16,8 @@ Team have distinct interfaces and installation identities.
 
 | Document | Purpose |
 | --- | --- |
-| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.8: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
-| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.6: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
+| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Revision 0.9: integrated applications, edition responsibilities, Solo's non-finance audience and the wider financial/Rust target |
+| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.7: M0 consolidation, P0–P7 sequence and owner/accountant acceptance |
 | [Consolidation status](CONSOLIDATION_STATUS.md) | Imported revisions, implemented code, executed checks and remaining work |
 | [Accounting baseline](ACCOUNTING_BASELINE_CASES.md) | Preserved ACC-01–ACC-09, original costs, counts, write-downs and reconciliation |
 | [Phase 0 execution prompt](CLAUDE_CODE_PHASE_0.md) | Next bounded baseline task; includes owner usability and accountant handover |

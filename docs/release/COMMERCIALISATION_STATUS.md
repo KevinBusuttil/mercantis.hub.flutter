@@ -1,5 +1,11 @@
 # Commercialisation corrections C1–C7: status, pending protocols, owner actions
 
+> **Current priority — 31 December 2026:** Team first; see the
+> [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md). This page retains
+> historical correction and acceptance evidence. Revalidate it against the
+> consolidated apps; pending Solo-only protocols do not block Team solely by
+> milestone order. Applicable Team/shared protocols remain mandatory.
+
 Status: 5 November 2026. Owner of acceptance: **product owner (Kevin
 Busuttil)**.
 

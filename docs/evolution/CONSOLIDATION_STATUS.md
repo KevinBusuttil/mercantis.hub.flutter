@@ -104,7 +104,16 @@ Native signing, store records and entitlements for the new identifiers require
 separate release configuration and validation. No store release or server
 deployment is part of M0.
 
-## Next work and honest limits
+## Current delivery priority
+
+On 31 December 2026, the product owner prioritised Team over Solo for the time
+being. Follow the [Team delivery plan](../team/TEAM_FIRST_DELIVERY_PLAN.md):
+refresh the consolidated Team/backend baseline, then close Team RC/GA gaps.
+Dedicated Solo work is deferred; the requirements and test results recorded
+here are preserved. The list below records retained obligations, not execution
+order. The reprioritisation changes documentation, not the tested runtime.
+
+## Retained work and honest limits
 
 1. **P0.7, then P4.9:** observe non-finance business owners completing setup,
    an invoice, receiving money, recording a bill/expense, paying it, correcting

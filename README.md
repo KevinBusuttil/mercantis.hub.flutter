@@ -1,5 +1,11 @@
 # mercantis.hub.flutter
 
+**Current priority — 31 December 2026:** Team app/backend delivery first.
+Follow the [Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md); Team RC/GA precede deferred
+Solo release work. Preserve shared correctness and Solo's independent/offline,
+non-finance-user requirements. This priority change does not complete any
+release or device/pilot gate.
+
 > **Application consolidation — 31 December 2026:** current product development
 > moves to [Atlas Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter)
 > and [Atlas Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter).
@@ -13,7 +19,7 @@ Full ERP application shell built on [mercantis.core.flutter](https://github.com/
 
 ## Atlas architecture evolution
 
-The [evolution guide](docs/evolution/README.md) contains the retained [architecture revision 0.8](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [M0/P0–P7 implementation plan revision 1.6](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
+The [evolution guide](docs/evolution/README.md) contains the retained [architecture revision 0.9](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [M0/P0–P7 implementation plan revision 1.7](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
 
 For architecture-evolution work, start with **P0: preserve and establish the working baseline**. Preserve existing functionality, keep Flutter, and keep Solo simple, standalone and fully usable offline. Phase 0 does not implement the Rust migration. The commercial release gates below remain in force; evolution phases do not mark a release ready.
 
@@ -21,7 +27,7 @@ For architecture-evolution work, start with **P0: preserve and establish the wor
 
 The canonical implementation sequence for taking Atlas to commercial readiness is:
 
-- [`docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md`](docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md) — current four-milestone execution plan: Atlas Solo RC → Atlas Solo 1.0 → Atlas Team RC → Atlas Team 1.0.
+- [`docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md`](docs/COMMERCIALISATION_IMPLEMENTATION_PLAN.md) — current four-milestone execution plan: Atlas Team RC → Atlas Team 1.0; Solo RC/1.0 deferred.
 - [`docs/ROADMAP_V2_SOLO_TEAM.md`](docs/ROADMAP_V2_SOLO_TEAM.md) — strategic Solo/Team architecture and edition boundaries. Its older implementation-phase ordering is superseded by the commercialisation plan above.
 
 For commercial-release work, implementation agents (Claude Code, ChatGPT/Codex, or maintainers) should read the commercialisation plan first, re-verify the stated gap against current `main`, and implement the earliest incomplete work package whose prerequisites are satisfied. For an explicitly requested architecture-evolution phase, follow the evolution plan and its phase boundary while retaining the applicable release gates.
