@@ -4,11 +4,16 @@ This directory is the canonical home of the Atlas architecture evolution documen
 
 | Document | Purpose |
 | --- | --- |
-| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Internal revision 0.4: product guarantees, shared Rust target, storage, authority and migration rules. Original filename retained for continuity. |
-| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.2: P0–P7 work packages, accounting/cost-history cases, preservation requirements and acceptance evidence. |
+| [Architecture](BTL_Rust_ERP_Architecture_v0_1.md) | Internal revision 0.6: product guarantees, shared Rust target, storage, authority and migration rules. Original filename retained for continuity. |
+| [Implementation plan](Neuradix_Atlas_Evolution_Implementation_Plan.md) | Revision 1.4: P0–P7 work packages, returns/mixed orders, visible closing adjustments and acceptance evidence. |
+| [Accounting baseline](ACCOUNTING_BASELINE_CASES.md) | Retained ACC-01–ACC-09 controls, original cost history, stock counts, write-downs and reconciliation. |
 | [Claude Code Phase 0 prompt](CLAUDE_CODE_PHASE_0.md) | Execute P0 only: inventory, reference books and compatibility/evidence baseline. |
 
-The architecture and plan were initially imported from the 30 December 2026 planning conversation. Architecture revision 0.4 and plan revision 1.2 require physical cost, original financial cost and individual adjustment history internally, with optional UI detail. They retain the agreed accounting lifecycle, separate stock reconciliation operations, CFO reporting and historical-import requirements. The Phase 0 prompt captures baseline evidence and target gaps for these decisions. These documents describe proposed work, not completed implementation. Read the current code and tests before carrying forward a status claim.
+The architecture and plan were initially imported from the 30 December 2026 planning conversation and updated on 31 December 2026. Architecture revision 0.6 and plan revision 1.4 retain the internal stock transaction model while specifying familiar accounting language, independent goods/credit/payment progress, sales and purchase returns, and mixed positive/negative lines on a normal sales order. Stock closing adds dated zero-quantity value entries to the ordinary stock ledger, with original/before/adjustment/after values and exact original-transaction, cost-source and GL links. The worked N5 example keeps 12 units while stock value changes from €116 to €136.
+
+The earlier accounting and cost-history controls remain in the linked baseline catalogue. The Phase 0 prompt captures current evidence and target gaps for ACC-01–ACC-09, R01–R15, M01–M06 and C01–C10; N1–N5 are independent design fixtures, not completed tests. These documents describe proposed work. Read current code and tests before carrying forward a status claim.
+
+Customer deployment dates, real datasets, mappings and handover plans remain separately controlled. Shared product documents use neutral requirements and synthetic fixtures.
 
 ## Repository responsibilities
 

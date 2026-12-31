@@ -4,7 +4,7 @@ Full ERP application shell built on [mercantis.core.flutter](https://github.com/
 
 ## Atlas architecture evolution
 
-The [evolution guide](docs/evolution/README.md) contains the canonical [architecture revision 0.4](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [P0–P7 implementation plan](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
+The [evolution guide](docs/evolution/README.md) contains the canonical [architecture revision 0.6](docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md), [P0–P7 implementation plan revision 1.4](docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md) and [Claude Code Phase 0 prompt](docs/evolution/CLAUDE_CODE_PHASE_0.md).
 
 For architecture-evolution work, start with **P0: preserve and establish the working baseline**. Preserve existing functionality, keep Flutter, and keep Solo simple, standalone and fully usable offline. Phase 0 does not implement the Rust migration. The commercial release gates below remain in force; evolution phases do not mark a release ready.
 
