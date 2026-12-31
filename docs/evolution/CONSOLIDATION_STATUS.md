@@ -50,7 +50,8 @@ Environment: Linux x86_64, Flutter 3.44.0, Dart 3.12.0. No production data was u
 | Native identity configuration | `tool/check_edition.py` passed for both editions, checking 11 files each; this is static configuration evidence, not a native build |
 | Backend compatibility fixtures | All 16 accounting fixtures and the protocol JSON match backend pin `3cf978c79817a7bef9656e2a89565bcf322dc8fa` |
 | Imported recovery/conflict tests | The 53 tests across the conflict, crash and backup/restore suites passed across focused runs after adapting child-process paths and the initial-write readiness signal. The affected 52-case run and the final one-case forced-crash run together cover the complete set |
-| Combined suite | Full local run and the new repository CI results are recorded below after completion; pending at this source-import checkpoint |
+| Full local suite | 1,521 passed, 20 skipped and 11 test-harness failures in the 22-minute run. All 11 failures belong to the three corrected suites covered by the focused reruns above; this was not one uninterrupted green local run |
+| Published repository CI | See the hosted validation results below |
 
 The initial runs identified test-harness adjustments: relocated subprocess paths,
 a mutable recording buffer and a crash-test readiness signal that must follow
@@ -63,6 +64,23 @@ iOS, macOS and Windows runners; no native runner build or store/signing result
 is claimed by that attempt.
 
 <!-- FINAL_VALIDATION_RESULTS -->
+
+The full Core and Hub Git histories are reachable from both new `main` branches.
+The one-time import workflow and bundle chunks are absent from their current
+trees. Published code checks run on the following consolidation commits; later
+validation-note commits only change Markdown.
+
+| Edition | Tested code commit | Hosted validation |
+| --- | --- | --- |
+| Solo | `eda8a77b760f92eaac7c7699044c71a7870227f3` | [Validate Atlas](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/actions/runs/52948116542) — **passed: 1,532 tests, 20 skipped; analysis clean** |
+| Team | `b71de344ebd6eddf80ab7dd605247ead74f13616` | [Validate Atlas](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/actions/runs/52948121844) — **passed: 1,532 tests, 20 skipped; analysis clean** |
+
+Both hosted runs completed successfully on 31 December 2026. Each ran locked
+dependency resolution, the 11-file edition identity check, static analysis and
+the complete combined unit/widget suite selected by the normal CI command.
+These are uninterrupted green runs of the published code, including the
+corrected conflict and recovery tests. Live `team-e2e` cases are excluded from
+this normal job and are not represented by these results.
 
 Linux tests do not establish native installation, physical-device usability or
 live Team server acceptance. Existing `team-e2e` tests require the pinned backend
